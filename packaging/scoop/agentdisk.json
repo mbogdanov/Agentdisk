@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+  "version": "0.6.0",
+  "description": "Disk cleanup for AI coding agents, with undo.",
+  "homepage": "https://github.com/laaielichter/Agentdisk",
+  "license": "MIT OR Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/laaielichter/Agentdisk/releases/download/v0.6.0/agentdisk-v0.6.0-x86_64-pc-windows-msvc.zip",
+      "hash": "51b44093da2def20ab29faf4155b797275f06f084804b222122a13573cbbc6a8",
+      "extract_dir": "agentdisk-v0.6.0-x86_64-pc-windows-msvc"
+    }
+  },
+  "bin": "agentdisk.exe",
+  "checkver": {
+    "github": "https://github.com/laaielichter/Agentdisk"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/laaielichter/Agentdisk/releases/download/v$version/agentdisk-v$version-x86_64-pc-windows-msvc.zip",
+        "extract_dir": "agentdisk-v$version-x86_64-pc-windows-msvc"
+      }
+    }
+  }
+}
