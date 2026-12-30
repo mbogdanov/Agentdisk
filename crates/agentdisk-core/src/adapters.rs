@@ -189,6 +189,7 @@ const BUILTIN: &[(&str, &str)] = &[
     ("nimbalyst", include_str!("../adapters/nimbalyst.toml")),
     ("emdash", include_str!("../adapters/emdash.toml")),
     ("tabnine", include_str!("../adapters/tabnine.toml")),
+    ("augment", include_str!("../adapters/augment.toml")),
 ];
 
 /// Built-in adapters plus any `*.toml` in the given extra directories.
@@ -888,5 +889,20 @@ mod tests {
         assert_eq!(a.paths.len(), 3);
         assert!(a.paths.iter().any(|p| p.class == Class::UserData));
         assert!(a.paths.iter().any(|p| p.class == Class::Protected));
+    }
+    #[test]
+    fn augment_adapter_has_expected_paths() {
+        let (adapters, warnings) = load(&[]);
+        assert!(warnings.is_empty(), "{warnings:?}");
+        let a = adapters.iter().find(|a| a.id == "augment").unwrap();
+        assert_eq!(a.name, "Augment Code (Auggie CLI)");
+        assert_eq!(a.paths.len(), 2);
+        assert_eq!(
+            a.paths
+                .iter()
+                .filter(|p| p.class == Class::Protected)
+                .count(),
+            2
+        );
     }
 }
