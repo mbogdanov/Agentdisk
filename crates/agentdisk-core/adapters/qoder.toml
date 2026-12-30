@@ -1,0 +1,66 @@
+id = "qoder"
+name = "Qoder"
+vendor = "Qoder"
+docs = [
+  "https://docs.qoder.com/cli/config-scope",
+  "https://docs.qoder.com/cli/settings",
+  "https://docs.qoder.com/cli/sessions",
+]
+policy = "No documented cleanup for Qoder chat storage, CLI data and caches."
+processes = ["Qoder", "Qoder.exe"]
+verified = "2026-12 from docs and VS Code layout"
+
+[[path]]
+id = "chat-storage"
+path = "{vscode:Qoder}/globalStorage"
+class = "user-data"
+documented = false
+note = "Chat sessions, extension storage and workspace state."
+
+[[path]]
+id = "workspace-storage"
+path = "{vscode:Qoder}/workspaceStorage"
+class = "user-data"
+documented = false
+
+[[path]]
+id = "cli-data"
+path = "{env:QODER_CONFIG_DIR|home/.qoder}"
+class = "protected"
+documented = true
+note = "CLI settings, sign-in, sessions, memories and rules."
+
+[[path]]
+id = "cache"
+path = "{appdata}/Qoder/Cache"
+class = "regenerable"
+documented = false
+platforms = ["windows"]
+
+[[path]]
+id = "cache"
+path = "{home}/Library/Application Support/Qoder/Cache"
+class = "regenerable"
+documented = false
+platforms = ["macos"]
+
+[[path]]
+id = "cache"
+path = "{xdg_config}/Qoder/Cache"
+class = "regenerable"
+documented = false
+platforms = ["linux"]
+
+[[path]]
+id = "cached-data"
+path = "{xdg_config}/Qoder/CachedData"
+class = "regenerable"
+documented = false
+platforms = ["linux"]
+
+[[path]]
+id = "cached-extension-vsixs"
+path = "{xdg_config}/Qoder/CachedExtensionVSIXs"
+class = "regenerable"
+documented = false
+platforms = ["linux"]
