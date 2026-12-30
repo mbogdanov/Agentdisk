@@ -1,0 +1,37 @@
+id = "plandex"
+name = "Plandex"
+vendor = "Plandex"
+docs = [
+  "https://github.com/plandex-ai/plandex/blob/main/app/cli/fs/fs.go",
+]
+policy = "No documented cleanup for local Plandex plans, chats and contexts."
+processes = ["plandex", "plandex.exe"]
+verified = "2026-12 from source"
+
+[[path]]
+id = "home"
+path = "{home}/.plandex-home-v2"
+class = "user-data"
+documented = true
+note = "Local Plandex state; plans and contexts, with auth and cache inside."
+
+[[path]]
+id = "cache"
+path = "{home}/.plandex-home-v2/cache"
+class = "regenerable"
+documented = true
+note = "Tiktoken and other cached data."
+
+[[path]]
+id = "auth"
+path = "{home}/.plandex-home-v2/auth.json"
+class = "protected"
+documented = true
+note = "Sign-in credentials."
+
+[[path]]
+id = "accounts"
+path = "{home}/.plandex-home-v2/accounts.json"
+class = "protected"
+documented = true
+note = "Account list and credentials."
