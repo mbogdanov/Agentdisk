@@ -1,0 +1,44 @@
+id = "junie"
+name = "JetBrains Junie"
+vendor = "JetBrains"
+docs = [
+  "https://junie.jetbrains.com/docs/environment-variables.html",
+  "https://junie.jetbrains.com/docs/junie-cli-configuration.html",
+]
+policy = "No documented cleanup for local Junie CLI sessions, config or logs."
+processes = ["junie", "junie.exe"]
+verified = "2026-12 from docs"
+
+[[path]]
+id = "logs"
+path = "{env:JUNIE_HOME|home/.junie}/logs"
+class = "regenerable"
+documented = true
+note = "Optional prompt usage log."
+
+[[path]]
+id = "config"
+path = "{env:JUNIE_HOME|home/.junie}/config.json"
+class = "protected"
+documented = true
+note = "CLI settings and sign-in."
+
+[[path]]
+id = "settings"
+path = "{env:JUNIE_HOME|home/.junie}/settings.json"
+class = "protected"
+documented = true
+
+[[path]]
+id = "trust"
+path = "{env:JUNIE_HOME|home/.junie}/trust"
+class = "protected"
+documented = true
+note = "Authenticated project trust markers."
+
+[[path]]
+id = "data"
+path = "{env:JUNIE_DATA|home/.local/share/junie}"
+class = "download"
+documented = true
+note = "Installed versions and update archives managed by the launcher."
