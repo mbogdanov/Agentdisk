@@ -1,0 +1,66 @@
+id = "warp"
+name = "Warp"
+vendor = "Warp"
+docs = ["https://docs.warp.dev/terminal/settings/file-locations/"]
+policy = "No documented cleanup for saved workflows, sessions and settings."
+processes = ["warp", "warp.exe", "warp-terminal"]
+verified = "2026-12 from docs"
+
+[[path]]
+id = "config"
+path = "{home}/.warp"
+class = "protected"
+documented = true
+note = "Themes, workflows, settings and skills people made themselves."
+
+[[path]]
+id = "logs"
+path = "{home}/Library/Logs/warp.log*"
+class = "regenerable"
+documented = true
+platforms = ["macos"]
+
+[[path]]
+id = "data"
+path = "{home}/Library/Group Containers/2BBY89MBSN.dev.warp/Library/Application Support/dev.warp.Warp-Stable"
+class = "user-data"
+documented = true
+note = "Local database, codebase context index and MCP logs."
+platforms = ["macos"]
+
+[[path]]
+id = "data"
+path = "{localappdata}/warp/Warp/data"
+class = "user-data"
+documented = true
+note = "Themes, tab configs, workflows and local state."
+platforms = ["windows"]
+
+[[path]]
+id = "logs"
+path = "{localappdata}/warp/Warp/data/logs"
+class = "regenerable"
+documented = true
+platforms = ["windows"]
+
+[[path]]
+id = "cache"
+path = "{localappdata}/warp/Warp/cache"
+class = "regenerable"
+documented = true
+platforms = ["windows"]
+
+[[path]]
+id = "state"
+path = "{home}/.local/state/warp-terminal"
+class = "user-data"
+documented = true
+note = "Local database, logs and state."
+platforms = ["linux"]
+
+[[path]]
+id = "cache"
+path = "{home}/.cache/warp-terminal"
+class = "regenerable"
+documented = true
+platforms = ["linux"]
