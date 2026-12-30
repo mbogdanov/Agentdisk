@@ -1,0 +1,69 @@
+id = "forgecode"
+name = "ForgeCode"
+vendor = "ForgeCode"
+docs = [
+  "https://forgecode.dev/docs/configuration/",
+  "https://github.com/antinomyhq/forge/blob/main/crates/forge_domain/src/env.rs",
+]
+policy = "No documented cleanup for local ForgeCode sessions, config or logs."
+processes = ["forge", "forge.exe"]
+verified = "2026-12 from source"
+
+[[path]]
+id = "database"
+path = "{env:FORGE_CONFIG|home/.forge}/.forge.db"
+class = "user-data"
+documented = true
+note = "Chats and conversation history."
+
+[[path]]
+id = "snapshots"
+path = "{env:FORGE_CONFIG|home/.forge}/snapshots"
+class = "user-data"
+documented = true
+
+[[path]]
+id = "history"
+path = "{env:FORGE_CONFIG|home/.forge}/.forge_history"
+class = "user-data"
+documented = true
+
+[[path]]
+id = "logs"
+path = "{env:FORGE_CONFIG|home/.forge}/logs"
+class = "regenerable"
+documented = true
+
+[[path]]
+id = "cache"
+path = "{env:FORGE_CONFIG|home/.forge}/cache"
+class = "regenerable"
+documented = true
+
+[[path]]
+id = "config"
+path = "{env:FORGE_CONFIG|home/.forge}/.forge.toml"
+class = "protected"
+documented = true
+note = "CLI config, providers and credentials."
+
+[[path]]
+id = "credentials"
+path = "{env:FORGE_CONFIG|home/.forge}/.credentials.json"
+class = "protected"
+documented = true
+note = "Provider API keys."
+
+[[path]]
+id = "mcp"
+path = "{env:FORGE_CONFIG|home/.forge}/.mcp.json"
+class = "protected"
+documented = true
+note = "MCP server configuration."
+
+[[path]]
+id = "permissions"
+path = "{env:FORGE_CONFIG|home/.forge}/permissions.yaml"
+class = "protected"
+documented = true
+note = "Permission rules."
